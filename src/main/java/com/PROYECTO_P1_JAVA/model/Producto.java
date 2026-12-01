@@ -27,7 +27,8 @@ public class Producto {
     @Column(name = "Stock")
     private Integer stock;
 
-    // Getters y Setters
+ //  getter y setter
+
     public Integer getIdProducto() {
         return idProducto;
     }
