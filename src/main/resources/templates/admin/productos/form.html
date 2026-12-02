@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- templates/admin/productos/form.html -->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Producto')}"></head>
+<body>
+
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+    <aside th:replace="~{fragments/layout :: sidebar('productos')}"></aside>
+
+    <main class="admin-main">
+        <div class="page-header">
+            <h1 th:text="${producto.idProducto != null} ? 'Editar Producto' : 'Nuevo Producto'">Producto</h1>
+        </div>
+
+        <div class="card form-card">
+            <div class="alerta alerta-error" th:if="${errores != null and !#lists.isEmpty(errores)}">
+                <ul><li th:each="e : ${errores}" th:text="${e}">Error</li></ul>
+            </div>
+
+            <form th:action="@{/admin/productos/guardar}" th:object="${producto}" method="post">
+                <input type="hidden" th:field="*{idProducto}">
+
+                <div class="field">
+                    <label for="codigo">Código</label>
+                    <input id="codigo" type="text" th:field="*{codigo}" required>
+                </div>
+                <div class="field">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" th:field="*{nombre}" required>
+                </div>
+                <div class="field">
+                    <label for="marca">Marca</label>
+                    <input id="marca" type="text" th:field="*{marca}">
+                </div>
+                <div class="field">
+                    <label for="modelo">Modelo</label>
+                    <input id="modelo" type="text" th:field="*{modelo}">
+                </div>
+                <div class="field">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria" th:field="*{categoria.idCategoria}" required>
+                        <option value="">-- Selecciona una categoría --</option>
+                        <option th:each="c : ${categorias}" th:value="${c.idCategoria}" th:text="${c.nombre}">Categoría</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="precio">Precio</label>
+                    <input id="precio" type="number" step="0.01" min="0" th:field="*{precio}" required>
+                </div>
+                <div class="field">
+                    <label for="stock">Stock</label>
+                    <input id="stock" type="number" min="0" th:field="*{stock}" required>
+                </div>
+                <div class="field">
+                    <label for="estado">Estado</label>
+                    <select id="estado" th:field="*{estado}">
+                        <option th:value="true">Activo</option>
+                        <option th:value="false">Desactivado</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn">Guardar</button>
+                    <a th:href="@{/admin/productos}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

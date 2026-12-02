@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- templates/admin/productos/lista.html -->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Productos')}"></head>
+<body>
+
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+    <aside th:replace="~{fragments/layout :: sidebar('productos')}"></aside>
+
+    <main class="admin-main">
+        <div class="page-header">
+            <div>
+                <h1>Gestión de Productos</h1>
+                <p class="page-subtitle">Administra el catálogo de tu tienda, controla el inventario y actualiza precios.</p>
+            </div>
+            <a class="btn btn-dark" th:href="@{/admin/productos/nuevo}">
+                <i class="fa-solid fa-plus"></i> Agregar Producto
+            </a>
+        </div>
+
+        <div class="alerta alerta-ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</div>
+        <div class="alerta alerta-error" th:if="${error}" th:text="${error}">Error</div>
+
+        <form th:action="@{/admin/productos}" method="get" class="filtros">
+            <div>
+                <label for="idCategoria">Categoría</label>
+                <select id="idCategoria" name="idCategoria">
+                    <option value="">Todas</option>
+                    <option th:each="c : ${categorias}" th:value="${c.idCategoria}" th:text="${c.nombre}"
+                            th:selected="${c.idCategoria == idCategoria}">Categoría</option>
+                </select>
+            </div>
+            <div>
+                <label for="nivelStock">Stock</label>
+                <select id="nivelStock" name="nivelStock">
+                    <option value="" th:selected="${nivelStock == ''}">Todos</option>
+                    <option value="Bien" th:selected="${nivelStock == 'Bien'}">Bien</option>
+                    <option value="Poco" th:selected="${nivelStock == 'Poco'}">Poco</option>
+                    <option value="Agotado" th:selected="${nivelStock == 'Agotado'}">Agotado</option>
+                </select>
+            </div>
+            <button type="submit" class="btn"><i class="fa-solid fa-filter"></i> Filtrar</button>
+            <a th:href="@{/admin/productos}" class="btn btn-secondary">Limpiar</a>
+        </form>
+
+        <div class="tabla-wrapper">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Código</th><th>Nombre</th><th>Marca</th><th>Modelo</th>
+                        <th>Categoría</th><th>Precio</th><th>Stock</th><th>Nivel</th><th>Estado</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${productos}">
+                        <td th:text="${p.idProducto}">1</td>
+                        <td th:text="${p.codigo}">PRD-001</td>
+                        <td th:text="${p.nombre}">Producto</td>
+                        <td th:text="${p.marca}">Marca</td>
+                        <td th:text="${p.modelo}">Modelo</td>
+                        <td th:text="${p.categoria != null} ? ${p.categoria.nombre} : '-'">Categoría</td>
+                        <td th:text="${p.precio != null} ? ${#numbers.formatDecimal(p.precio, 1, 2)} : '0.00'">0.00</td>
+                        <td th:text="${p.stock}">0</td>
+                        <td><span class="badge" th:classappend="${p.nivelStock}" th:text="${p.nivelStock}">Bien</span></td>
+                        <td th:text="${p.estado} ? 'Activo' : 'Desactivado'">Activo</td>
+                        <td>
+                            <a class="btn btn-sm" th:href="@{/admin/productos/editar/{id}(id=${p.idProducto})}">
+                                <i class="fa-solid fa-pen"></i> Editar
+                            </a>
+                            <a class="btn btn-sm btn-danger" th:href="@{/admin/productos/eliminar/{id}(id=${p.idProducto})}"
+                               onclick="return confirm('¿Deseas eliminar este producto?');">
+                                <i class="fa-solid fa-trash"></i> Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(productos)}">
+                        <td colspan="11" class="tabla-vacia">No hay productos para mostrar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>
+

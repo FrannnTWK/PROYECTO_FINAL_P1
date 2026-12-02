@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- templates/admin/categorias/lista.html -->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Categorías')}"></head>
+<body>
+
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+    <aside th:replace="~{fragments/layout :: sidebar('categorias')}"></aside>
+
+    <main class="admin-main">
+        <div class="page-header">
+            <div>
+                <h1>Gestión de Categorías</h1>
+                <p class="page-subtitle">Organiza los productos de tu tienda por categorías y controla cuáles están activas.</p>
+            </div>
+            <a class="btn btn-dark" th:href="@{/admin/categorias/nuevo}">
+                <i class="fa-solid fa-plus"></i> Agregar Categoría
+            </a>
+        </div>
+
+        <div class="alerta alerta-ok" th:if="${exito}" th:text="${exito}">Éxito</div>
+        <div class="alerta alerta-error" th:if="${error}" th:text="${error}">Error</div>
+
+        <form th:action="@{/admin/categorias}" method="get" class="filtros">
+            <div>
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                    <option value="" th:selected="${estadoSeleccionado == null}">Todos los estados</option>
+                    <option value="true" th:selected="${estadoSeleccionado == true}">Activo</option>
+                    <option value="false" th:selected="${estadoSeleccionado == false}">Desactivado</option>
+                </select>
+            </div>
+            <button type="submit" class="btn"><i class="fa-solid fa-filter"></i> Filtrar</button>
+            <a th:href="@{/admin/categorias}" class="btn btn-secondary">Limpiar</a>
+        </form>
+
+        <div class="tabla-wrapper">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="cat : ${categorias}">
+                        <td th:text="${cat.nombre}">Laptops</td>
+                        <td th:text="${cat.descripcion}">Descripción</td>
+                        <td>
+                            <span th:if="${cat.estado}" class="badge Bien">Activo</span>
+                            <span th:unless="${cat.estado}" class="badge Agotado">Desactivado</span>
+                        </td>
+                        <td>
+                            <a class="btn btn-sm" th:href="@{/admin/categorias/editar/{id}(id=${cat.idCategoria})}">
+                                <i class="fa-solid fa-pen"></i> Editar
+                            </a>
+                            <a class="btn btn-sm btn-danger" th:href="@{/admin/categorias/eliminar/{id}(id=${cat.idCategoria})}"
+                               onclick="return confirm('¿Seguro que deseas eliminar esta categoría?');">
+                                <i class="fa-solid fa-trash"></i> Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(categorias)}">
+                        <td colspan="4" class="tabla-vacia">No hay categorías para mostrar.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>
