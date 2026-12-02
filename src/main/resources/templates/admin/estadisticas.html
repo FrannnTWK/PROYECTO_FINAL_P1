@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas | ShopFlow</title>
+    <link rel="stylesheet" th:href="@{/css/estadisticas.css}">
+</head>
+<body>
+
+    <!-- Cuando Francis suba layout.html, descomenta estas 2 líneas
+         (pregúntale cómo se llaman sus fragments): -->
+    <!-- <div th:replace="~{fragments/layout :: sidebar}"></div> -->
+    <!-- <div th:replace="~{fragments/layout :: topbar}"></div> -->
+
+    <main class="contenido">
+        <h1>Estadísticas</h1>
+
+        <section class="tarjetas">
+            <div class="tarjeta">
+                <h3>Total de Productos</h3>
+                <p class="numero" th:text="${totalProductos}">0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Stock Total</h3>
+                <p class="numero" th:text="${stockTotal}">0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Valor de Inventario</h3>
+                <p class="numero"
+                   th:text="'$' + ${#numbers.formatDecimal(valorInventario, 1, 'COMMA', 2, 'POINT')}">$0.00</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Total de Categorías</h3>
+                <p class="numero" th:text="${totalCategorias}">0</p>
+            </div>
+        </section>
+
+        <a class="boton" th:href="@{/admin/productos/nuevo}">Agregar Producto</a>
+    </main>
+
+</body>
+</html>
