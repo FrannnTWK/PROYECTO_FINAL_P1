@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- templates/admin/estadisticas.html  (ejemplo de las tarjetas con degradado) -->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Estadísticas')}"></head>
+<body>
+
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+    <aside th:replace="~{fragments/layout :: sidebar('estadisticas')}"></aside>
+
+    <main class="admin-main">
+        <div class="page-header">
+            <div>
+                <h1>Gestión de Productos</h1>
+                <p class="page-subtitle">Administra el catálogo de tu tienda, controla el inventario y actualiza precios.</p>
+            </div>
+            <a class="btn btn-dark" th:href="@{/admin/productos/nuevo}">Agregar Producto</a>
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div>
+                    <p class="stat-titulo">Total de Productos</p>
+                    <p class="stat-valor" th:text="${totalProductos}">12</p>
+                </div>
+                <i class="fa-solid fa-cube stat-icono"></i>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <p class="stat-titulo">Stock Total</p>
+                    <p class="stat-valor" th:text="${stockTotal}">8</p>
+                </div>
+                <i class="fa-solid fa-box-open stat-icono"></i>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <p class="stat-titulo">Valor de Inventario</p>
+                    <p class="stat-valor" th:text="${valorInventario != null} ? ${#numbers.formatDecimal(valorInventario, 1, 'COMMA', 2, 'POINT')} + '$' : '0$'">535,265$</p>
+                </div>
+                <i class="fa-solid fa-sack-dollar stat-icono"></i>
+            </div>
+            <div class="stat-card">
+                <div>
+                    <p class="stat-titulo">Total de Categorías</p>
+                    <p class="stat-valor" th:text="${totalCategorias}">6</p>
+                </div>
+                <i class="fa-solid fa-tag stat-icono"></i>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+    templates/fragments/layout.html
+    Fragmentos reutilizables del panel admin de ShopFlow:
+      - head(titulo)      -> <head> con fuentes, iconos y admin.css
+      - topbar            -> barra superior (logo, buscador, usuario admin)
+      - sidebar(activo)   -> menú lateral; 'activo' = estadisticas | productos | categorias | tienda
+-->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<!-- ============ HEAD ============ -->
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' - ShopFlow'">ShopFlow Admin</title>
+
+    <!-- Fuente Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Estilos del panel -->
+    <link rel="stylesheet" th:href="@{/CSS/admin.css}">
+</head>
+
+<body>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<header class="admin-topbar" th:fragment="topbar">
+    <a class="topbar-logo" th:href="@{/admin/estadisticas}">
+        <img th:src="@{/IMG/logo.png}" alt="ShopFlow E-commerce">
+    </a>
+
+    <div class="topbar-content">
+        <form class="topbar-search" th:action="@{/admin/productos}" method="get">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" name="buscar" placeholder="Search for..." aria-label="Buscar">
+        </form>
+
+        <div class="topbar-user">
+            <i class="fa-brands fa-java topbar-java" title="Spring Boot"></i>
+            <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+            <div class="user-info">
+                <span class="user-name">Admin SHOPFLOW</span>
+                <span class="user-email">admin@shopflow.com</span>
+            </div>
+            <i class="fa-solid fa-chevron-down user-caret"></i>
+        </div>
+    </div>
+</header>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="admin-sidebar" th:fragment="sidebar(activo)">
+    <nav>
+        <ul class="sidebar-menu">
+            <li>
+                <a th:href="@{/admin/estadisticas}"
+                   th:classappend="${activo == 'estadisticas'} ? 'activo'">
+                    <i class="fa-solid fa-chart-pie"></i> Estadísticas
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/productos}"
+                   th:classappend="${activo == 'productos'} ? 'activo'">
+                    <i class="fa-solid fa-box"></i> Productos
+                </a>
+            </li>
+            <li>
+                <a th:href="@{/admin/categorias}"
+                   th:classappend="${activo == 'categorias'} ? 'activo'">
+                    <i class="fa-solid fa-tags"></i> Categorías
+                </a>
+            </li>
+        </ul>
+
+        <hr class="sidebar-separador">
+
+        <ul class="sidebar-menu">
+            <li>
+                <a th:href="@{/}"
+                   th:classappend="${activo == 'tienda'} ? 'activo'">
+                    <i class="fa-solid fa-globe"></i> Tienda
+                </a>
+            </li>
+        </ul>
+    </nav>
+</aside>
+
+</body>
+</html>
