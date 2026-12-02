@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- templates/admin/categorias/form.html -->
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/layout :: head('Categoría')}"></head>
+<body>
+
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+    <aside th:replace="~{fragments/layout :: sidebar('categorias')}"></aside>
+
+    <main class="admin-main">
+        <div class="page-header">
+            <h1 th:text="${categoria.idCategoria == null} ? 'Nueva Categoría' : 'Editar Categoría'">Categoría</h1>
+        </div>
+
+        <div class="card form-card">
+            <div class="alerta alerta-error" th:if="${error}" th:text="${error}">Error</div>
+
+            <form th:action="@{/admin/categorias/guardar}" th:object="${categoria}" method="post">
+                <input type="hidden" th:field="*{idCategoria}">
+
+                <div class="field">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" th:field="*{nombre}" required>
+                </div>
+
+                <div class="field">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion" th:field="*{descripcion}" rows="3"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="estado">Estado</label>
+                    <select id="estado" th:field="*{estado}">
+                        <option th:value="true">Activo</option>
+                        <option th:value="false">Desactivado</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+                    <a th:href="@{/admin/categorias}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

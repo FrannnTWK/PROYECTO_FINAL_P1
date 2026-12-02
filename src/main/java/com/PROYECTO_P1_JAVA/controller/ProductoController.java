@@ -50,7 +50,7 @@ public class ProductoController {
     @GetMapping("/nuevo")
     public String mostrarFormNuevo(Model model) {
         Producto producto = new Producto();
-        producto.setCategoria(new Categoria()); // para que *{categoria.idCategoria} no falle
+        producto.setCategoria(new Categoria()); 
         model.addAttribute("producto", producto);
         model.addAttribute("categorias", categoriaService.listarTodas());
         return "admin/productos/form";

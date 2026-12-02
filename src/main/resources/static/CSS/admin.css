@@ -1,8 +1,6 @@
-/* =========================================================
-   static/CSS/admin.css  -  Panel Admin ShopFlow
-   ========================================================= */
 
-/* ---------- Variables (paleta) ---------- */
+
+/* ---------- Variables de los colores ---------- */
 :root {
     --negro: #363634;
     --blanco: #F1F0F0;
@@ -39,9 +37,9 @@ a { color: inherit; }
 h1, h2, h3 { color: var(--negro); margin: 0; font-weight: 700; }
 h1 { font-size: 28px; }
 
-/* =========================================================
+/* 
    BARRA SUPERIOR
-   ========================================================= */
+    */
 .admin-topbar {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -113,9 +111,9 @@ h1 { font-size: 28px; }
 .user-email { font-size: 11px; opacity: 0.7; }
 .user-caret { font-size: 12px; cursor: pointer; }
 
-/* =========================================================
+/* =
    SIDEBAR
-   ========================================================= */
+    */
 .admin-sidebar {
     position: fixed;
     top: var(--topbar-alto);
@@ -170,9 +168,9 @@ h1 { font-size: 28px; }
     margin: 16px 24px;
 }
 
-/* =========================================================
+/* 
    CONTENIDO PRINCIPAL
-   ========================================================= */
+   */
 .admin-main {
     margin-left: var(--sidebar-ancho);
     margin-top: var(--topbar-alto);
@@ -201,7 +199,7 @@ h1 { font-size: 28px; }
 
 /* =========================================================
    BOTONES
-   ========================================================= */
+    */
 .btn {
     display: inline-flex;
     align-items: center;
