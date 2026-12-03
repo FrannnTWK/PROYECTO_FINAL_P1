@@ -14,7 +14,7 @@ public class EstadisticaController {
         this.estadisticaService = estadisticaService;
     }
 
-    // "/admin" (desde el login) y "/admin/estadisticas" (desde el sidebar) muestran lo mismo
+   
     @GetMapping({"/admin", "/admin/estadisticas"})
     public String mostrarEstadisticas(Model model) {
         model.addAttribute("totalProductos", estadisticaService.totalProductos());

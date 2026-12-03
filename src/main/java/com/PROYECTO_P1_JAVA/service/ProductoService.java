@@ -18,7 +18,7 @@ public class ProductoService {
         return productoRepository.findAll();
     }
 
-    // Francis: aqui se filtra por categoria o nivel de stock (agotado, poco y bien)
+    // Francis: aqui se filtra por categoria o nivel de stock que seran agotado, poco y bien. ya saben.
     
     
     public List<Producto> filtrar(Long idCategoria, String nivelStock) {

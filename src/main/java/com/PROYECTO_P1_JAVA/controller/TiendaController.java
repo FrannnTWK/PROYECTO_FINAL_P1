@@ -11,14 +11,13 @@ public class TiendaController {
         return "tienda/inicio";
     }
 
-    // El menú "Tienda" de inicio.html y catalogo.html apunta a /tienda -> catálogo
+    
     @GetMapping({"/tienda", "/catalogo"})
     public String catalogo() {
         return "tienda/catalogo";
     }
 
-    // OJO: si CarritoController ya tiene @GetMapping("/carrito"), borra este método
-    // (dos métodos con la misma ruta hacen que la aplicación no arranque).
+    
     @GetMapping("/carrito")
     public String carrito() {
         return "tienda/carrito";
