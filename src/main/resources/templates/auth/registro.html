@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- templates/auth/registro.html -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | ShopFlow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/CSS/auth.css}">
+</head>
+<body>
+
+    <a class="auth-logo" th:href="@{/}">
+        <img th:src="@{/IMG/logo.png}" alt="ShopFlow E-commerce">
+    </a>
+
+    <div class="caja-auth">
+        <h1>Regístrate</h1>
+
+        <form>
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" type="text" autocomplete="name">
+            </div>
+
+            <div class="campo">
+                <label for="correo">Correo</label>
+                <input id="correo" type="email" autocomplete="email">
+            </div>
+
+            <div class="campo">
+                <label for="clave">Contraseña</label>
+                <input id="clave" type="password" autocomplete="new-password">
+            </div>
+
+            <a class="boton" th:href="@{/login}">Registrarme</a>
+        </form>
+
+        <p>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+    </div>
+
+</body>
+</html>

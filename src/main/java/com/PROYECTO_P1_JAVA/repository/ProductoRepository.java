@@ -16,4 +16,5 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
     @Query("SELECT COALESCE(SUM(p.precio * p.stock), 0) FROM Producto p")
     Double calcularValorInventario();
+    
 }

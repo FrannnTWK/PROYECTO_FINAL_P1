@@ -1,0 +1,127 @@
+
+:root {
+    --negro: #363634;
+    --blanco: #F1F0F0;
+    --azul: #4583FE;
+    --verde: #86ECA7;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    font-family: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+    
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url("../IMG/fondodellogin.jpeg") center / cover no-repeat fixed;
+}
+
+
+.auth-logo {
+    position: fixed;
+    top: 24px;
+    left: 32px;
+}
+.auth-logo img {
+    height: 64px;
+    width: auto;
+}
+
+
+.caja-auth {
+    width: 400px;
+    max-width: 100%;
+    padding: 28px 40px 26px;
+    border-radius: 22px;
+    background: linear-gradient(rgba(69, 131, 254, 0.75), rgba(134, 236, 167, 0.75));
+    border: 2px solid rgba(134, 236, 167, 0.9);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    text-align: center;
+}
+
+.caja-auth h1 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.caja-auth form { text-align: left; }
+
+
+.campo { margin-bottom: 18px; }
+
+.campo label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 6px 2px;
+    border: none;
+    border-bottom: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+.campo input::placeholder { color: rgba(255, 255, 255, 0.7); }
+.campo input:focus { border-bottom-color: var(--negro); }
+
+
+.boton {
+    display: block;
+    width: fit-content;
+    margin: 8px auto 0;
+    padding: 5px 18px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--negro);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, background 0.2s;
+}
+.boton:hover {
+    transform: translateY(-2px);
+    background: var(--blanco);
+}
+
+
+.caja-auth p {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: #fff;
+}
+.caja-auth p a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+
+@media (max-width: 600px) {
+    .auth-logo { position: static; display: block; text-align: center; margin-bottom: 20px; }
+    body { flex-direction: column; }
+    .caja-auth { padding: 24px; }
+}
