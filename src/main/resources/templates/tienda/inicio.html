@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopFlow | Tu Tienda de Tecnología</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    
+    <link rel="stylesheet" th:href="@{/CSS/inicio.css}">
+</head>
+<body>
+
+    
+    <header class="header" id="inicio">
+        <div class="menu container">
+            <a th:href="@{/}" class="logo">
+                <img class="logo-img" th:src="@{/IMG/logo.png}" alt="ShopFlow E-commerce">
+            </a>
+
+            
+            <input type="checkbox" id="menu">
+            <label for="menu" class="menu-icono" title="Menú">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#la-tienda">La Tienda</a></li>
+                    <li><a>Catálogo</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a th:href="@{/login}" class="nav-login"><i class="fa-solid fa-user"></i> Iniciar sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="header-content container">
+            <div class="header-txt">
+                <span class="badge-azul">Hardware, Accesorios y Soluciones</span>
+                <h1>Tu Tienda de Tecnología<br>en un Solo Lugar</h1>
+                <p class="subtitulo">
+                    Equipos de alto rendimiento, periféricos gaming, componentes y asesoría técnica para setups de trabajo y estudio.
+                </p>
+                <div class="header-btns">
+                    <a class="btn-dark">Explorar Catálogo</a>
+                    <a href="#contacto" class="btn-gradient">Cotizar Equipo</a>
+                </div>
+            </div>
+
+            
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div>
+                        <p class="stat-titulo">Productos Activos</p>
+                        <p class="stat-valor">120+</p>
+                    </div>
+                    <i class="fa-solid fa-cube stat-icono"></i>
+                </div>
+                <div class="stat-card">
+                    <div>
+                        <p class="stat-titulo">Categorías Tech</p>
+                        <p class="stat-valor">8</p>
+                    </div>
+                    <i class="fa-solid fa-tags stat-icono"></i>
+                </div>
+                <div class="stat-card">
+                    <div>
+                        <p class="stat-titulo">Garantía Oficial</p>
+                        <p class="stat-valor">100%</p>
+                    </div>
+                    <i class="fa-solid fa-shield-halved stat-icono"></i>
+                </div>
+                <div class="stat-card">
+                    <div>
+                        <p class="stat-titulo">Soporte Técnico</p>
+                        <p class="stat-valor">24/7</p>
+                    </div>
+                    <i class="fa-solid fa-headset stat-icono"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    
+    <section class="categorias container" id="categorias">
+        <h2>Categorías Principales</h2>
+        <p class="subtitulo">Líneas de productos y soluciones tecnológicas disponibles en tienda</p>
+        <div class="categorias-grid">
+            <a class="categoria-card">
+                <div class="categoria-icono icono-azul"><i class="fa-solid fa-laptop"></i></div>
+                <div>
+                    <h3>Laptops &amp; Desktops</h3>
+                    <span>Trabajo, estudio y gaming</span>
+                </div>
+            </a>
+            <a class="categoria-card">
+                <div class="categoria-icono icono-verde"><i class="fa-solid fa-keyboard"></i></div>
+                <div>
+                    <h3>Periféricos &amp; Audio</h3>
+                    <span>Teclados, mouse y headsets</span>
+                </div>
+            </a>
+            <a class="categoria-card">
+                <div class="categoria-icono icono-azul"><i class="fa-solid fa-hard-drive"></i></div>
+                <div>
+                    <h3>Componentes &amp; Storage</h3>
+                    <span>RAM, SSD, placas y fuentes</span>
+                </div>
+            </a>
+            <a class="categoria-card">
+                <div class="categoria-icono icono-verde"><i class="fa-solid fa-network-wired"></i></div>
+                <div>
+                    <h3>Redes &amp; Accesorios</h3>
+                    <span>Hubs USB-C, cables y routers</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    
+    <section class="info" id="la-tienda">
+        <div class="container">
+            <div class="info-card-dark">
+                <span class="badge-verde">Respaldo y Calidad</span>
+                <h2>Equipos seleccionados para rendimiento, durabilidad y productividad</h2>
+                <p>
+                    Trabajamos con hardware confiable, configuraciones listas para usar y asesoría clara para que elijas el equipo ideal según tu presupuesto, ya sea para desarrollo, oficina, diseño o entretenimiento.
+                </p>
+                <a href="#contacto" class="btn-gradient">Solicitar Asesoría</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <main class="productos container" id="productos">
+        <h2>Productos &amp; Soluciones Destacadas</h2>
+        <p class="subtitulo">Muestra de equipos, setups y paquetes destacados del catálogo</p>
+
+        <div class="box-container">
+            <div class="box borde-azul">
+                <div class="box-img">
+                    <img th:src="@{/IMG/LAPTOP1.png}" alt="Ultrabook Pro 15 FHD">
+                </div>
+                <div class="box-header">
+                    <span class="tag tag-azul">Laptops</span>
+                    <span class="estado">Nuevo</span>
+                </div>
+                <h3>Ultrabook Pro 15" FHD</h3>
+                <p>Ideal para programación, oficina y multitarea fluida con chasis ligero y excelente autonomía.</p>
+                <div class="tech-list">
+                    <span>16GB RAM</span>
+                    <span>512GB NVMe</span>
+                    <span>Wi-Fi 6</span>
+                </div>
+                <a href="#contacto" class="btn-gradient btn-sm">Consultar Disponibilidad</a>
+            </div>
+
+            <div class="box borde-verde">
+                <div class="box-img">
+                    <img th:src="@{/IMG/removebg.png}" alt="Teclado Mecánico y Mouse Wireless">
+                </div>
+                <div class="box-header">
+                    <span class="tag tag-verde">Periféricos</span>
+                    <span class="estado">Top Ventas</span>
+                </div>
+                <h3>Teclado Mecánico &amp; Mouse Wireless</h3>
+                <p>Combo inalámbrico de respuesta rápida, switches silenciosos y ergonomía para largas jornadas.</p>
+                <div class="tech-list">
+                    <span>2.4GHz + BT</span>
+                    <span>Batería USB-C</span>
+                    <span>Ergonómico</span>
+                </div>
+                <a href="#contacto" class="btn-gradient btn-sm">Consultar Disponibilidad</a>
+            </div>
+
+            <div class="box borde-azul">
+                <div class="box-img">
+                    <img th:src="@{/IMG/memoria.png}" alt="SSD NVMe Gen4 1TB">
+                </div>
+                <div class="box-header">
+                    <span class="tag tag-azul">Almacenamiento</span>
+                    <span class="estado">Stock</span>
+                </div>
+                <h3>SSD NVMe Gen4 1TB</h3>
+                <p>Acelera el arranque del sistema, la carga de proyectos y la transferencia de archivos pesados.</p>
+                <div class="tech-list">
+                    <span>1TB</span>
+                    <span>M.2 2280</span>
+                    <span>Alta Velocidad</span>
+                </div>
+                <a href="#contacto" class="btn-gradient btn-sm">Consultar Disponibilidad</a>
+            </div>
+
+            <div class="box borde-verde">
+                <div class="box-img">
+                    <img th:src="@{/IMG/usbcc.png}" alt="Hub USB-C 7 en 1 con HDMI 4K">
+                </div>
+                <div class="box-header">
+                    <span class="tag tag-verde">Conectividad</span>
+                    <span class="estado">Popular</span>
+                </div>
+                <h3>Hub USB-C 7 en 1 con HDMI 4K</h3>
+                <p>Amplía los puertos de tu laptop o tablet con salida de video, carga rápida PD y lectores de tarjeta.</p>
+                <div class="tech-list">
+                    <span>HDMI 4K</span>
+                    <span>PD 100W</span>
+                    <span>USB 3.2</span>
+                </div>
+                <a href="#contacto" class="btn-gradient btn-sm">Consultar Disponibilidad</a>
+            </div>
+
+            <div class="box borde-azul">
+                <div class="box-img">
+                    <img th:src="@{/IMG/monitor.png}" alt="Monitor IPS 24 100Hz">
+                </div>
+                <div class="box-header">
+                    <span class="tag tag-azul">Monitores</span>
+                    <span class="estado">Nuevo</span>
+                </div>
+                <h3>Monitor IPS 24" 100Hz</h3>
+                <p>Colores nítidos y tasa de refresco fluida para código, hojas de cálculo, diseño y multimedia.</p>
+                <div class="tech-list">
+                    <span>Panel IPS</span>
+                    <span>100Hz</span>
+                    <span>HDMI / DP</span>
+                </div>
+                <a href="#contacto" class="btn-gradient btn-sm">Consultar Disponibilidad</a>
+            </div>
+
+            <div class="box borde-verde">
+                <div class="box-img">
+                    <img th:src="@{/IMG/audifono.png}" alt="Audífonos Over-Ear con Micrófono">
+                </div>
+                <div class="box-header">
+                    <span class="tag tag-verde">Audio</span>
+                    <span class="estado">Stock</span>
+                </div>
+                <h3>Audífonos Over-Ear con Micrófono</h3>
+                <p>Sonido claro y micrófono con cancelación de ruido para videollamadas, clases y sesiones diarias.</p>
+                <div class="tech-list">
+                    <span>Baja Latencia</span>
+                    <span>Almohadillas Soft</span>
+                    <span>Multidispositivo</span>
+                </div>
+                <a href="#contacto" class="btn-gradient btn-sm">Consultar Disponibilidad</a>
+            </div>
+        </div>
+
+        <button type="button" class="btn-gradient" id="cargar-mas">
+            <i class="fa-solid fa-plus"></i> Cargar Más Productos
+        </button>
+    </main>
+
+    
+    <section class="contacto container" id="contacto">
+        <div class="contacto-box">
+            <h2>¿Buscas un equipo o cotización?</h2>
+            <p class="subtitulo">Escríbenos para verificar disponibilidad, precios o armar tu configuración ideal.</p>
+            <div class="contacto-links">
+                <a href="mailto:shopflow@gmail.com" class="btn-gradient"><i class="fa-solid fa-envelope"></i> Solicitar Cotización</a>
+                <a class="btn-dark">Ver Catálogo Completo</a>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="link">
+                <img class="footer-logo" th:src="@{/IMG/logo.png}" alt="ShopFlow E-commerce">
+                <p>Tienda de tecnología enfocada en hardware, accesorios y soluciones prácticas.</p>
+            </div>
+            <div class="link">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#la-tienda">La Tienda</a></li>
+                    <li><a>Catálogo</a></li>
+                </ul>
+            </div>
+            <div class="link">
+                <h3>Líneas Tech</h3>
+                <ul>
+                    <li><a>Laptops y Monitores</a></li>
+                    <li><a>Periféricos y Audio</a></li>
+                    <li><a>Componentes y Redes</a></li>
+                </ul>
+            </div>
+            <div class="link">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><a href="mailto:shopflow@gmail.com"><i class="fa-solid fa-envelope"></i> shopflow@gmail.com</a></li>
+                    <li><span><i class="fa-solid fa-truck"></i> Atención y envíos locales</span></li>
+                    <li><a th:href="@{/login}"><i class="fa-solid fa-user"></i> Iniciar sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script th:src="@{/JS/inicio.js}"></script>
+</body>
+</html>
+
